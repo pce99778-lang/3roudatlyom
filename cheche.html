@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سلايدر 43 إنش فيديو + صور</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #000;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.slider {
+  position: relative;
+  width: 100%;
+  height: 100vh; /* ملء الشاشة */
+  overflow: hidden;
+  background: #000;
+}
+
+.slide {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+.slide.active {
+  opacity: 1;
+  z-index: 1;
+}
+
+/* صور */
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* تحافظ على الصورة كاملة بدون قص */
+  background: #000;
+}
+
+/* فيديو */
+.slide video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* يغطي الشاشة كلها */
+  background: #000;
+}
+</style>
+</head>
+<body>
+
+<div class="slider">
+  <!-- 🔽 الفيديو بالاول -->
+  <div class="slide active">
+    <video autoplay muted>
+      <source src="1vidio.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <!-- 🔽 الصور يلي بعد الفيديو -->
+  <div class="slide">
+    <img src="1.jpg" >
+  </div>
+  <div class="slide">
+    <img src="2.jpg" >
+  </div>
+  <div class="slide">
+    <img src="3.jpg" >
+  </div>
+    <div class="slide">
+    <img src="4.jpg" >
+  </div>
+    <div class="slide">
+    <img src="5.jpg" >
+  </div>
+    <div class="slide">
+    <img src="6.jpg" >
+  </div>
+
+  <div class="slide active">
+    <video autoplay muted>
+      <source src="2vidio.mp4" type="video/mp4">
+    </video>
+  </div>
+</div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+let index = 0;
+let timer;
+
+// الوقت لكل شريحة (الفيديو + الصور)
+const videoSlideTime = 5000; // 5 ثواني للفيديو
+const imageSlideTime = 4000; // 4 ثواني للصور
+
+function showSlide(i){
+  slides.forEach((slide, idx) => slide.classList.toggle('active', idx === i));
+}
+
+function nextSlide(){
+  index++;
+  if(index >= slides.length) index = 0;
+
+  showSlide(index);
+
+  // الوقت لكل شريحة
+  clearInterval(timer);
+  if(slides[index].querySelector('video')) {
+    timer = setInterval(nextSlide, videoSlideTime);
+    slides[index].querySelector('video').currentTime = 0;
+    slides[index].querySelector('video').play();
+  } else {
+    timer = setInterval(nextSlide, imageSlideTime);
+  }
+}
+
+// بدء السلايدر
+if(slides[0].querySelector('video')) {
+  timer = setInterval(nextSlide, videoSlideTime);
+} else {
+  timer = setInterval(nextSlide, imageSlideTime);
+}
+</script>
+
+</body>
+</html>
